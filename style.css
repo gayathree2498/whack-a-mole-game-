@@ -1,0 +1,731 @@
+/* ===================================
+   WHACK-A-MOLE PRO
+   PROFESSIONAL ARCADE STYLING
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --sky1:#6ec6ff;
+    --sky2:#cfefff;
+    --grass1:#2e7d32;
+    --grass2:#43a047;
+    --brown:#5d4037;
+    --gold:#ffd54f;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(
+        to bottom,
+        var(--sky1),
+        var(--sky2)
+    );
+    position:relative;
+    cursor:crosshair;
+}
+
+/* ======================
+   SKY
+====================== */
+
+.sky{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+}
+
+/* ======================
+   SUN
+====================== */
+
+.sun{
+    position:absolute;
+    top:50px;
+    right:80px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#ffeb3b;
+    box-shadow:
+    0 0 30px #ffeb3b,
+    0 0 60px #ffeb3b,
+    0 0 100px #ffeb3b;
+    animation:sunPulse 4s infinite ease-in-out;
+}
+
+@keyframes sunPulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+/* ======================
+   CLOUDS
+====================== */
+
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:100px;
+    opacity:.9;
+    filter:blur(1px);
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud1{
+    width:180px;
+    height:60px;
+    top:90px;
+    left:-200px;
+    animation:moveClouds 35s linear infinite;
+}
+
+.cloud1::before{
+    width:80px;
+    height:80px;
+    top:-30px;
+    left:25px;
+}
+
+.cloud1::after{
+    width:100px;
+    height:100px;
+    top:-40px;
+    right:20px;
+}
+
+.cloud2{
+    width:220px;
+    height:70px;
+    top:220px;
+    left:-300px;
+    animation:moveClouds 50s linear infinite;
+}
+
+.cloud2::before{
+    width:90px;
+    height:90px;
+    top:-30px;
+    left:20px;
+}
+
+.cloud2::after{
+    width:120px;
+    height:120px;
+    top:-45px;
+    right:30px;
+}
+
+.cloud3{
+    width:170px;
+    height:55px;
+    top:150px;
+    left:-100px;
+    animation:moveClouds 40s linear infinite;
+}
+
+.cloud3::before{
+    width:70px;
+    height:70px;
+    top:-25px;
+    left:15px;
+}
+
+.cloud3::after{
+    width:90px;
+    height:90px;
+    top:-35px;
+    right:20px;
+}
+
+@keyframes moveClouds{
+    from{
+        transform:translateX(-300px);
+    }
+    to{
+        transform:translateX(calc(100vw + 500px));
+    }
+}
+
+/* ======================
+   BIRDS
+====================== */
+
+.birds{
+    position:absolute;
+    top:120px;
+    left:-100px;
+    display:flex;
+    gap:20px;
+    font-size:20px;
+    animation:flyBirds 25s linear infinite;
+}
+
+@keyframes flyBirds{
+    from{
+        transform:translateX(-200px);
+    }
+    to{
+        transform:translateX(calc(100vw + 300px));
+    }
+}
+
+/* ======================
+   FLOATING PARTICLES
+====================== */
+
+.particles span{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:rgba(255,255,255,.6);
+    border-radius:50%;
+    animation:floatParticle 10s linear infinite;
+}
+
+.particles span:nth-child(1){left:10%;animation-delay:0s;}
+.particles span:nth-child(2){left:20%;animation-delay:1s;}
+.particles span:nth-child(3){left:30%;animation-delay:2s;}
+.particles span:nth-child(4){left:40%;animation-delay:3s;}
+.particles span:nth-child(5){left:60%;animation-delay:4s;}
+.particles span:nth-child(6){left:70%;animation-delay:5s;}
+.particles span:nth-child(7){left:80%;animation-delay:6s;}
+.particles span:nth-child(8){left:90%;animation-delay:7s;}
+
+@keyframes floatParticle{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+/* ======================
+   GAME CONTAINER
+====================== */
+
+.game-container{
+    width:95%;
+    max-width:1100px;
+    margin:30px auto;
+    text-align:center;
+}
+
+/* ======================
+   HEADER
+====================== */
+
+.header h1{
+    color:#fff;
+    font-size:3rem;
+    font-weight:800;
+    text-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.header p{
+    color:#fff;
+    margin-top:10px;
+    font-size:1rem;
+}
+
+/* ======================
+   STATS PANEL
+====================== */
+
+.stats-panel{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.95);
+    padding:18px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.stat-card h3{
+    color:#555;
+    margin-bottom:5px;
+}
+
+.stat-card span{
+    font-size:2rem;
+    font-weight:700;
+    color:#2e7d32;
+}
+
+/* ======================
+   TIMER
+====================== */
+
+.timer-section{
+    margin-top:20px;
+}
+
+.timer-bar-container{
+    width:100%;
+    height:22px;
+    background:#ddd;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+#timerBar{
+    width:100%;
+    height:100%;
+    border-radius:30px;
+    background:
+    linear-gradient(
+        90deg,
+        #4caf50,
+        #ffc107,
+        #f44336
+    );
+    transition:1s linear;
+}
+
+/* ======================
+   DIFFICULTY
+====================== */
+
+.difficulty-panel{
+    margin-top:25px;
+}
+
+.difficulty-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.difficulty-btn{
+    padding:12px 30px;
+    border:none;
+    border-radius:40px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.difficulty-btn:hover{
+    transform:translateY(-4px);
+}
+
+.difficulty-btn.active{
+    background:#ff9800;
+    color:white;
+}
+
+/* ======================
+   BUTTONS
+====================== */
+
+.controls{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.game-btn{
+    border:none;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:var(--shadow);
+}
+
+.game-btn:hover{
+    transform:translateY(-4px);
+}
+
+.start-btn{
+    background:#4caf50;
+    color:white;
+}
+
+.pause-btn{
+    background:#2196f3;
+    color:white;
+}
+
+.restart-btn{
+    background:#f44336;
+    color:white;
+}
+
+/* ======================
+   ACHIEVEMENTS
+====================== */
+
+.achievement-box{
+    margin-top:20px;
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    font-weight:600;
+}
+
+/* ======================
+   COMBO BANNER
+====================== */
+
+#comboBanner{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff5722;
+    color:white;
+    padding:15px 30px;
+    border-radius:40px;
+    font-size:1.2rem;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    z-index:1000;
+}
+
+.combo-show{
+    animation:comboFlash 1s forwards;
+}
+
+@keyframes comboFlash{
+    0%{
+        opacity:0;
+        transform:translateX(-50%) scale(.5);
+    }
+    30%{
+        opacity:1;
+        transform:translateX(-50%) scale(1.2);
+    }
+    100%{
+        opacity:0;
+        transform:translateX(-50%) scale(1);
+    }
+}
+
+/* ======================
+   GAME GRID
+====================== */
+
+.grid{
+    margin:35px auto;
+    display:grid;
+    grid-template-columns:repeat(3,180px);
+    justify-content:center;
+    gap:30px;
+}
+
+/* ======================
+   HOLE
+====================== */
+
+.hole{
+    width:180px;
+    height:180px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.dirt{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:90px;
+    background:
+    linear-gradient(
+        #795548,
+        #4e342e
+    );
+    border-radius:50%;
+    box-shadow:inset 0 8px 20px rgba(0,0,0,.4);
+}
+
+/* ======================
+   MOLE
+====================== */
+
+.mole{
+    position:absolute;
+    bottom:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:110px;
+    height:120px;
+    border-radius:60px;
+    background:
+    linear-gradient(
+        #8d6e63,
+        #5d4037
+    );
+    transition:.25s ease;
+}
+
+.face{
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+    font-size:2rem;
+}
+
+.hole.up .mole{
+    bottom:50px;
+    animation:moleBounce .25s;
+}
+
+@keyframes moleBounce{
+    0%{
+        transform:translateX(-50%) scale(.8);
+    }
+    100%{
+        transform:translateX(-50%) scale(1);
+    }
+}
+
+.hole:hover .mole{
+    filter:brightness(1.1);
+}
+
+/* ======================
+   HIT ANIMATION
+====================== */
+
+.hit{
+    animation:hitEffect .3s;
+}
+
+@keyframes hitEffect{
+    0%{transform:scale(1);}
+    50%{transform:scale(.8);}
+    100%{transform:scale(1);}
+}
+
+/* ======================
+   PARTICLE EFFECTS
+====================== */
+
+.particle{
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:gold;
+    pointer-events:none;
+    animation:explode .8s forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:
+        translate(
+            var(--x),
+            var(--y)
+        );
+        opacity:0;
+    }
+}
+
+/* ======================
+   SCORE POPUP
+====================== */
+
+.score-popup{
+    position:absolute;
+    color:#ffd600;
+    font-weight:800;
+    font-size:2rem;
+    pointer-events:none;
+    animation:popup 1s forwards;
+}
+
+@keyframes popup{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-80px);
+    }
+}
+
+/* ======================
+   MODAL
+====================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    animation:modalPop .4s;
+}
+
+@keyframes modalPop{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    font-size:1.2rem;
+    margin-bottom:10px;
+}
+
+.modal-content button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:40px;
+    background:#4caf50;
+    color:white;
+    cursor:pointer;
+}
+
+/* ======================
+   SCREEN SHAKE
+====================== */
+
+.shake{
+    animation:shake .25s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(6px);}
+    100%{transform:translateX(0);}
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+
+@media(max-width:900px){
+
+    .grid{
+        grid-template-columns:repeat(3,130px);
+        gap:20px;
+    }
+
+    .hole{
+        width:130px;
+        height:130px;
+    }
+
+    .mole{
+        width:85px;
+        height:95px;
+    }
+}
+
+@media(max-width:768px){
+
+    .stats-panel{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:repeat(3,100px);
+    }
+
+    .hole{
+        width:100px;
+        height:100px;
+    }
+
+    .mole{
+        width:70px;
+        height:80px;
+    }
+
+    .header h1{
+        font-size:2rem;
+    }
+}
+
+@media(max-width:500px){
+
+    .grid{
+        grid-template-columns:repeat(3,90px);
+        gap:10px;
+    }
+
+    .hole{
+        width:90px;
+        height:90px;
+    }
+
+    .mole{
+        width:60px;
+        height:70px;
+    }
+
+    .controls{
+        flex-direction:column;
+    }
+}

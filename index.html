@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-A-Mole Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated Sky -->
+    <div class="sky">
+        <div class="sun"></div>
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <div class="birds">
+            <span>🕊️</span>
+            <span>🕊️</span>
+            <span>🕊️</span>
+        </div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <main class="game-container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>
+                🐹 WHACK-A-MOLE PRO
+            </h1>
+
+            <p>
+                Hit the moles as fast as possible and build combos!
+            </p>
+        </header>
+
+        <!-- Stats -->
+        <section class="stats-panel">
+
+            <div class="stat-card">
+                <h3>Score</h3>
+                <span id="score">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Best</h3>
+                <span id="bestScore">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Combo</h3>
+                <span id="combo">x0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Time</h3>
+                <span id="time">60</span>
+            </div>
+
+        </section>
+
+        <!-- Timer -->
+        <section class="timer-section">
+
+            <div class="timer-bar-container">
+                <div id="timerBar"></div>
+            </div>
+
+        </section>
+
+        <!-- Difficulty -->
+        <section class="difficulty-panel">
+
+            <h2>Select Difficulty</h2>
+
+            <div class="difficulty-buttons">
+
+                <button class="difficulty-btn active" data-speed="900">
+                    Easy
+                </button>
+
+                <button class="difficulty-btn" data-speed="650">
+                    Medium
+                </button>
+
+                <button class="difficulty-btn" data-speed="400">
+                    Hard
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Controls -->
+        <section class="controls">
+
+            <button id="startBtn" class="game-btn start-btn">
+                ▶ Start Game
+            </button>
+
+            <button id="pauseBtn" class="game-btn pause-btn">
+                ⏸ Pause
+            </button>
+
+            <button id="restartBtn" class="game-btn restart-btn">
+                🔄 Restart
+            </button>
+
+        </section>
+
+        <!-- Achievement -->
+        <section class="achievement-box">
+
+            <div id="achievementText">
+                Ready to play!
+            </div>
+
+        </section>
+
+        <!-- Combo Banner -->
+        <div id="comboBanner">
+            🔥 COMBO!
+        </div>
+
+        <!-- Game Grid -->
+        <section class="game-area">
+
+            <div id="gameGrid" class="grid">
+
+                <div class="hole" data-index="0">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="1">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="2">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="3">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="4">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="5">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="6">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="7">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hole" data-index="8">
+                    <div class="dirt"></div>
+                    <div class="mole">
+                        <div class="face">
+                            👀
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Game Over Popup -->
+        <div id="gameOverModal" class="modal">
+
+            <div class="modal-content">
+
+                <h2>
+                    🎉 Game Over
+                </h2>
+
+                <p>
+                    Final Score:
+                    <span id="finalScore">0</span>
+                </p>
+
+                <p>
+                    Best Score:
+                    <span id="finalBest">0</span>
+                </p>
+
+                <button id="playAgainBtn">
+                    Play Again
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Sound Effects -->
+    <audio id="hitSound">
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <audio id="comboSound">
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <audio id="gameOverSound">
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <!-- Particle Container -->
+    <div id="particleContainer"></div>
+
+    <!-- Score Popup Container -->
+    <div id="scorePopups"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
